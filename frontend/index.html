@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Using Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout" id="layout">
+
+  <aside class="sidebar" aria-label="Sessions">
+    <div class="sidebar-header">
+      <button id="btn-new">+ New Task</button>
+    </div>
+    <div id="session-list" role="list"></div>
+  </aside>
+
+  <section class="chat-panel" aria-label="Chat">
+    <div class="chat-panel-header">
+      <button id="btn-sidebar-toggle" aria-label="Toggle sessions sidebar">☰</button>
+      <span id="header-title">COMPUTER USING AGENT</span>
+    </div>
+    <div id="chat-panel-title" class="chat-session-title hidden">
+      <span id="chat-title-text"></span>
+      <button id="btn-stop" class="btn-stop" aria-label="Stop task">■ Stop</button>
+    </div>
+    <div id="chat-placeholder" class="chat-placeholder">
+      <div class="icon" aria-hidden="true">💬</div>
+      <div>Start a new task or open an existing session</div>
+    </div>
+    <div id="chat-messages" role="log" aria-live="polite" style="display:none"></div>
+    <div class="chat-input-area">
+      <textarea
+        id="msg-input"
+        placeholder="Type a task… (Enter to send, Shift+Enter for newline)"
+        aria-label="Task input"
+        disabled
+      ></textarea>
+      <button id="btn-send" disabled aria-label="Send">&#x27A4;</button>
+    </div>
+  </section>
+
+  <main class="vnc-panel" aria-label="Desktop viewer">
+    <button id="btn-audio" class="btn-audio" aria-label="Toggle audio" title="VM Audio">&#x1F507;</button>
+    <div id="vnc-placeholder" class="vnc-placeholder">
+      <div class="icon" aria-hidden="true">🖥</div>
+      <div>Select or create a session to view the desktop</div>
+    </div>
+    <iframe id="vnc-frame" style="display:none" allow="fullscreen" title="Remote desktop"></iframe>
+  </main>
+
+</div>
+
+<div id="modal-overlay" class="modal-overlay" style="display:none">
+  <div class="modal-dialog">
+    <button id="modal-close" class="modal-close" aria-label="Cancel">&times;</button>
+    <h3 id="modal-title"></h3>
+    <p id="modal-message"></p>
+    <div id="modal-buttons" class="modal-buttons"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

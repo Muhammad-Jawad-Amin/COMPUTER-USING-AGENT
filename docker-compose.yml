@@ -1,0 +1,21 @@
+services:
+
+  computer-using-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - DATABASE_URL=sqlite+aiosqlite:///./sessiondb/sessions.db
+    ports:
+      - "8000:8000"
+      - "6080:6080"
+      - "5900:5900"
+      - "4680:4680"
+    volumes:
+      - sessions_data:/home/computeruse/sessiondb
+    restart: unless-stopped
+
+volumes:
+  sessions_data:
